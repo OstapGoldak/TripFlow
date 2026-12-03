@@ -13,7 +13,9 @@ namespace TripFlow;
 
 public partial class App : Application
 {
-    private static readonly string LogsDirectory = Path.Combine(AppContext.BaseDirectory, "logs");
+    // Журнали пишемо в профіль користувача: у папку програми (наприклад, Program Files) запис може бути заборонений
+    private static readonly string LogsDirectory = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TripFlow", "logs");
     private ServiceProvider? _provider;
 
     protected override async void OnStartup(StartupEventArgs e)
@@ -24,6 +26,7 @@ public partial class App : Application
         DispatcherUnhandledException += OnDispatcherUnhandledException;
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
             Log.Fatal(args.ExceptionObject as Exception, "Необроблена помилка у фоновому потоці");
+        TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
 
         try
         {
@@ -45,8 +48,9 @@ public partial class App : Application
         {
             Log.Fatal(ex, "Не вдалося запустити TripFlow");
             MessageBox.Show(
-                "Не вдалося запустити TripFlow.\n\n" + ex.Message +
-                "\n\nПеревірте, що встановлено SQL Server LocalDB, та рядок підключення в appsettings.json.",
+                UserErrorMessages.Describe("Не вдалося запустити TripFlow", ex) +
+                "\n\nПеревірте, що встановлено SQL Server LocalDB, та рядок підключення в appsettings.json." +
+                "\n\nПодробиці записано в журнал:\n" + LogsDirectory,
                 "TripFlow", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(-1);
         }
@@ -68,6 +72,16 @@ public partial class App : Application
             "Сталася неочікувана помилка. Програма продовжить роботу.\n\nПодробиці записано в журнал:\n" + LogsDirectory,
             "TripFlow", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
+    }
+
+    /// <summary>
+    /// Помилка в задачі (Task), результат якої ніхто не дочекався. Без цього обробника вона
+    /// зникла б непоміченою, тому записуємо її в журнал і позначаємо обробленою.
+    /// </summary>
+    private static void OnUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
+    {
+        Log.Error(e.Exception, "Необроблена помилка у фоновій задачі");
+        e.SetObserved();
     }
 
     private static void ConfigureLogging()
