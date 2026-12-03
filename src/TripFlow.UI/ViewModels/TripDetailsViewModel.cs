@@ -91,7 +91,7 @@ public partial class TripDetailsViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося експортувати поїздку {TripId}", Trip.Id);
-            _dialogs.ShowError("Не вдалося експортувати поїздку: " + ex.Message);
+            _dialogs.ShowError(UserErrorMessages.Describe("Не вдалося експортувати поїздку", ex));
         }
     }
 
@@ -123,7 +123,7 @@ public partial class TripDetailsViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося створити PDF-звіт поїздки {TripId}", Trip.Id);
-            _dialogs.ShowError("Не вдалося створити PDF-звіт: " + ex.Message);
+            _dialogs.ShowError(UserErrorMessages.Describe("Не вдалося створити PDF-звіт", ex));
         }
     }
 
