@@ -90,7 +90,7 @@ public partial class PackingViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося завантажити чек-лист поїздки {TripId}", _tripId);
-            ErrorMessage = "Не вдалося завантажити список речей: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося завантажити список речей", ex);
         }
     }
 
@@ -128,7 +128,7 @@ public partial class PackingViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося додати річ {Name}", name);
-            ErrorMessage = "Не вдалося додати річ: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося додати річ", ex);
         }
     }
 
@@ -149,7 +149,7 @@ public partial class PackingViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося видалити річ {ItemId}", item.Id);
-            ErrorMessage = "Не вдалося видалити річ: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося видалити річ", ex);
         }
     }
 
@@ -165,7 +165,7 @@ public partial class PackingViewModel : ViewModelBase
         {
             _log.Error(ex, "Не вдалося зберегти стан речі {ItemId}", item.Id);
             await ReloadAsync();
-            ErrorMessage = "Не вдалося зберегти зміну: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося зберегти зміну", ex);
         }
     }
 }
