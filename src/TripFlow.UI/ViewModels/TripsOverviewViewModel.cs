@@ -111,7 +111,7 @@ public partial class TripsOverviewViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося завантажити поїздки");
-            ErrorMessage = "Не вдалося завантажити поїздки: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося завантажити поїздки", ex);
         }
     }
 
@@ -153,7 +153,7 @@ public partial class TripsOverviewViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося імпортувати поїздку з файлу {Path}", path);
-            ErrorMessage = "Не вдалося імпортувати файл: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося імпортувати файл", ex);
         }
     }
 
@@ -192,7 +192,7 @@ public partial class TripsOverviewViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося зберегти поїздку {Name}", data.Name);
-            ErrorMessage = "Не вдалося зберегти поїздку: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося зберегти поїздку", ex);
         }
     }
 
@@ -234,7 +234,7 @@ public partial class TripsOverviewViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося змінити поїздку {TripId}", card.Id);
-            ErrorMessage = "Не вдалося змінити поїздку: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося змінити поїздку", ex);
         }
     }
 
@@ -255,7 +255,7 @@ public partial class TripsOverviewViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося видалити поїздку {TripId}", card.Id);
-            ErrorMessage = "Не вдалося видалити поїздку: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося видалити поїздку", ex);
         }
     }
 }
