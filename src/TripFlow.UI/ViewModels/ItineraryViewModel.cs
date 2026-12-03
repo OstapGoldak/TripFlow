@@ -86,7 +86,7 @@ public partial class ItineraryViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося завантажити розклад поїздки {TripId} на {Date}", _trip.Id, SelectedDay.Date);
-            ErrorMessage = "Не вдалося завантажити розклад: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося завантажити розклад", ex);
         }
     }
 
@@ -129,7 +129,7 @@ public partial class ItineraryViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося зберегти подію поїздки {TripId}", _trip.Id);
-            ErrorMessage = "Не вдалося зберегти подію: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося зберегти подію", ex);
         }
     }
 
@@ -174,7 +174,7 @@ public partial class ItineraryViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося змінити подію {ActivityId}", row.Id);
-            ErrorMessage = "Не вдалося змінити подію: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося змінити подію", ex);
         }
     }
 
@@ -195,7 +195,7 @@ public partial class ItineraryViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося видалити подію {ActivityId}", row.Id);
-            ErrorMessage = "Не вдалося видалити подію: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося видалити подію", ex);
         }
     }
 }
