@@ -77,7 +77,7 @@ public partial class BudgetViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося завантажити бюджет поїздки {TripId}", trip.Id);
-            ErrorMessage = "Не вдалося завантажити витрати: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося завантажити витрати", ex);
         }
     }
 
@@ -131,7 +131,7 @@ public partial class BudgetViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося зберегти витрату поїздки {TripId}", _trip.Id);
-            ErrorMessage = "Не вдалося зберегти витрату: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося зберегти витрату", ex);
         }
     }
 
@@ -152,7 +152,7 @@ public partial class BudgetViewModel : ViewModelBase
         catch (Exception ex)
         {
             _log.Error(ex, "Не вдалося видалити витрату {ExpenseId}", row.Id);
-            ErrorMessage = "Не вдалося видалити витрату: " + ex.Message;
+            ErrorMessage = UserErrorMessages.Describe("Не вдалося видалити витрату", ex);
         }
     }
 }
